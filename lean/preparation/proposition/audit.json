@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The dimension starts at one. Invalid encodings still have an output, with correctness restricted to valid inputs. There is no demanded algorithm to produce the per-dimension procedures.",
+      "clause": "dimension-and-uniform-effective-procedure",
+      "conclusion": "The target asks for one effective procedure for every fixed dimension, rather than choosing separate procedures for individual inputs. It states the positive conjecture.",
+      "definitions": "The algorithm is a Lean computable function on the tuple of a cardinality, a product table, coordinate codes, factor tables and a natural precision.",
+      "dependencies": "Section Nine, first direction and Table One give the question. Corollary Four gives the per-dimension quantifier pattern for the group case. Mathlib supplies the computability predicate.",
+      "hypotheses": "Dimension one is included. The instance size is positive and correctness is required for the well-formed finite cellular automaton data below the computable-function quantifier.",
+      "nonvacuity": "A singleton monoid with the identity rule gives a legal input in every positive dimension, so the correctness condition has instances independently of the conjecture.",
+      "quantifiers": "Every positive dimension is considered first. The existential algorithm precedes every alphabet, monoid structure, neighborhood, rule and precision input.",
+      "scope_and_credit": "The four paper authors pose the monoid extension. The Lean proposition formalizes effective computation of the entropy values and leaves the choice of algorithm and techniques open.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty neighborhood yields a constant identity rule. A singleton alphabet is allowed, and no mixing, surjectivity, invertibility or commutativity is assumed.",
+      "clause": "finite-unital-local-rule-and-full-shift",
+      "conclusion": "Evaluating the homomorphism on the values at translated neighbors gives the global map in the manuscript. It is continuous, commutes with lattice shifts and preserves both the product and the identity.",
+      "definitions": "The configuration domain consists of all maps from the integer lattice to the finite alphabet. Its alphabet uniformity is discrete, and the shift space has the induced product uniformity.",
+      "dependencies": "Section Two supplies the local presentation and full-shift topology. Remark Three explicitly requires unit preservation for monoid automata.",
+      "hypotheses": "The local rule is a homomorphism of monoids, with multiplication and unit laws. The lattice offsets are distinct, and the alphabet multiplication is allowed to be noncommutative.",
+      "nonvacuity": "Every finite pattern extends to the full shift by using the monoid unit at the other sites. Evaluating global multiplication and unit identities at the origin therefore recovers the local identities.",
+      "quantifiers": "For every positive alphabet size and every monoid structure on that alphabet, the target ranges over every finite injective neighborhood and every unital local homomorphism.",
+      "scope_and_credit": "This is the full-shift unital monoid extension of the source convention. It covers the group subclass and does not use the left-zero semigroup reduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty list of factors reconstructs the constant unit rule by the empty product. Negative coordinates and zero are recovered by subtracting the two coded parts.",
+      "clause": "effective-input-encoding",
+      "conclusion": "Every pattern is a product of the single-coordinate patterns in index order, so applying the local homomorphism reconstructs the full lookup table from the factor tables.",
+      "definitions": "The multiplication table uses alphabet indices. Offsets use positive and negative parts. Each factor table records the value on the pattern with the given letter at one position and the unit elsewhere.",
+      "dependencies": "Section Two gives the factor construction and Section Seven uses ordered lookup tables as input for groups. The factorization proof here uses coordinate products and the monoid homomorphism laws.",
+      "hypotheses": "The alphabet is labeled by the integers below its cardinality. The unit is uniquely determined by the multiplication table. A rule must arise from a unital homomorphism on all finite patterns.",
+      "nonvacuity": "The encodings are effective in both directions on valid data. Unit, associativity, distinctness and the law for the reconstructed finite rule can all be checked on finite tables.",
+      "quantifiers": "For any fixed dimension and finite monoid, the input uniformly records the products, all ordered distinct offsets and all single-coordinate factors of the chosen rule.",
+      "scope_and_credit": "The factor representation and the labeled coordinate coding are equivalent finite input choices. They impose no additional group axiom or restriction on valid monoid rules.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trace counts are positive on the nonempty full shift. Reindexing a terminal time by the corresponding number of observations preserves the limiting rate. The outer limit may be infinite.",
+      "clause": "full-topological-entropy",
+      "conclusion": "Agreement on a centered box is a cofinal uniform entourage. Its time refinements are exactly equality of observed traces, so minimum spanning cardinalities and realized trace counts agree.",
+      "definitions": "The manuscript counts distinct traces on centered integer boxes from time zero through the terminal time. The Lean expression uses the full-space entropy of dynamical uniform covers.",
+      "dependencies": "Section Three and Proposition Three identify the trace-count limit with topological entropy. Mathlib cover entropy on the product uniformity yields the same number.",
+      "hypotheses": "The alphabet is finite and discrete, making the full shift compact and metrizable. The finite local rule is continuous, and every centered box is finite.",
+      "nonvacuity": "At least the all-unit configuration realizes a trace in each finite window. Fixed-window logarithmic trace growth has a limit by the subadditivity proved in Proposition Three.",
+      "quantifiers": "For each admissible global map, the orbit traces range over every initial configuration. The time limit at fixed radius comes before increasing the observation radius without bound.",
+      "scope_and_credit": "The trace formula is background proved by the original authors for general cellular automata. The target concerns the topological entropy of the whole full shift.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Precision zero gives denominator one and error one. Zero entropy admits numerator zero for all precisions. Finite positive values are allowed without a structural formula.",
+      "clause": "infinity-flag-and-finite-error",
+      "conclusion": "The empty option requires top entropy and the numeral branch requires strictly less than top, so infinity is reported exactly. The two real bounds are precisely the displayed absolute-error bound.",
+      "definitions": "An empty option represents positive infinity. An option carrying a natural numerator represents that numerator divided by two to the requested precision.",
+      "dependencies": "Table One states computability and Section Nine motivates analogous decidability. Section Seven gives exact reporting of infinity in the group setting. The frozen manuscript specifies the dyadic convention.",
+      "hypotheses": "The output specification uses the nonnegative extended topological entropy of a map on the nonempty full shift. The dyadic denominator is positive for every natural precision.",
+      "nonvacuity": "For every finite nonnegative entropy and precision, the dyadic grid has a nonnegative numerator within the required error. The obligation is to produce the correct output effectively.",
+      "quantifiers": "The same algorithm must meet its output specification for every natural precision and every valid input record for its fixed dimension.",
+      "scope_and_credit": "Exact infinity reporting follows the stated extended-value convention. The separate exact-formula question in dimension one is recorded as source context and is outside this proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3c421d994c3af1aee008975111afa60f04c92015faa10cf510f1f333c7049dee",
+  "repository": "lean4human/L4H-20261211-080352-C84D-FiniteMonoidCellularAutomataEntropyComputability",
+  "reviewer_operation": "site-review-n40uQA36_BNWM5RJqeQhDHtiKfh8bch3Kbt4Vo3D38E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses cover the positive-dimension quantifier, effective uniform algorithm, full-shift monoid automata, finite inputs, the precise entropy invariant and both output branches. The independent computability question appears in Table One and the first direction of Section Nine of the original four-author paper. Corollary Four supplies the all-dimension group precedent and Section Seven supplies the input and output precedent. The exact flag and dyadic finite error are the explicitly stated frozen output convention. The separately posed exact-formula question and the entropy dichotomy stay outside this proposition.",
+  "source_digest": "b6dd1a2a70afe428d97051747c940ba5c162cd738ad6865d63b2e0f7c18789bb",
+  "target_id": "proposition"
+}
