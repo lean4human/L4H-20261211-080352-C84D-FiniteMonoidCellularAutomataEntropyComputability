@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer dimension $D\\ge 1$, does there exist an algorithm which, given an arbitrary finite monoid by its multiplication table and a unital monoid cellular automaton by its finite neighborhood and local rule, computes the topological entropy of its global map on the full shift?",
+      "id": "dimension-and-uniform-effective-procedure",
+      "lean_fragment": "  ∀ D : ℕ, 1 ≤ D →\n    ∃ algorithm :\n        ℕ × List (List ℕ) × List (List (ℕ × ℕ)) × List (List ℕ) × ℕ →\n          Option ℕ,\n      Computable algorithm ∧\n        ∀ N : ℕ, 1 ≤ N →\n          ∀ M : Monoid (Fin N),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A$ be any nonempty finite monoid with identity $1_A$. The configuration space is the entire product $X=A^{\\mathbb Z^D}$, with each factor discrete and with componentwise multiplication. The automaton is a continuous shift-commuting map $F:X\\to X$ preserving multiplication and the identity configuration: $F(xy)=F(x)F(y)$ and $F(1_X)=1_X$. Equivalently, its finite presentation is a list of distinct vectors $v_1,\\dots,v_k\\in\\mathbb Z^D$ and a monoid homomorphism $f:A^k\\to A$ such that\n\n$$F(x)_z=f(x_{z+v_1},\\dots,x_{z+v_k}).$$",
+      "id": "finite-unital-local-rule-and-full-shift",
+      "lean_fragment": "        ∀ N : ℕ, 1 ≤ N →\n          ∀ M : Monoid (Fin N),\n            letI : Monoid (Fin N) := M\n            letI : UniformSpace (Fin N) := ⊥\n            ∀ (k : ℕ) (v : Fin k → Fin D → ℤ),\n              Function.Injective v →\n              ∀ f : (Fin k → Fin N) →* Fin N,\n                let multiplicationTable :=\n                  List.ofFn fun a : Fin N => List.ofFn fun b : Fin N => (a * b).val\n                let neighbors :=\n                  List.ofFn fun j : Fin k =>\n                    List.ofFn fun i : Fin D => ((v j i).toNat, (-(v j i)).toNat)\n                let factorTables :=\n                  List.ofFn fun j : Fin k =>\n                    List.ofFn fun a : Fin N =>\n                      (f (fun i => if i = j then a else 1)).val\n                let F : ((Fin D → ℤ) → Fin N) → ((Fin D → ℤ) → Fin N) :=\n                  fun x z => f (fun j => x (z + v j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All such neighborhoods and rules are allowed, with no commutativity, invertibility, surjectivity or mixing hypothesis. The local rule can be specified by its full table or by the tables of the maps $h_j(a)=f(1_A,\\dots,1_A,a,1_A,\\dots,1_A)$, where $a$ appears in position $j$. The latter tables determine the full rule since $f(a_1,\\dots,a_k)=h_1(a_1)\\cdots h_k(a_k)$. The input may label the alphabet by the integers from zero through its cardinality minus one, and each signed lattice coordinate may be encoded by a pair of nonnegative integers giving its positive and negative parts.",
+      "id": "effective-input-encoding",
+      "lean_fragment": "            ∀ (k : ℕ) (v : Fin k → Fin D → ℤ),\n              Function.Injective v →\n              ∀ f : (Fin k → Fin N) →* Fin N,\n                let multiplicationTable :=\n                  List.ofFn fun a : Fin N => List.ofFn fun b : Fin N => (a * b).val\n                let neighbors :=\n                  List.ofFn fun j : Fin k =>\n                    List.ofFn fun i : Fin D => ((v j i).toNat, (-(v j i)).toNat)\n                let factorTables :=\n                  List.ofFn fun j : Fin k =>\n                    List.ofFn fun a : Fin N =>\n                      (f (fun i => if i = j then a else 1)).val\n                let F : ((Fin D → ℤ) → Fin N) → ((Fin D → ℤ) → Fin N) :=\n                  fun x z => f (fun j => x (z + v j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $w,t\\ge 0$, let $N_F(w,t)$ count the distinct traces $(F^j(x)|_{[-w,w]^D})_{0\\le j\\le t}$ as $x$ ranges over $X$. The entropy is the full topological entropy in the sense of Section Three and Proposition Three,\n\n$$H(F)=\\lim_{w\\to\\infty}\\lim_{t\\to\\infty}\\frac{\\log N_F(w,t)}{t}.$$",
+      "id": "full-topological-entropy",
+      "lean_fragment": "                let F : ((Fin D → ℤ) → Fin N) → ((Fin D → ℤ) → Fin N) :=\n                  fun x z => f (fun j => x (z + v j))\n                let h : EReal := Dynamics.coverEntropy F Set.univ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "More precisely, write $H(F)\\in[0,+\\infty]$ for the entropy of the global map. For each fixed dimension the algorithm must work uniformly for all finite monoids, all their unital monoid cellular automata and all nonnegative integer precision parameters $p$. Its output is either the symbol $+\\infty$, which must agree exactly with infinite entropy, or a nonnegative integer $m$ satisfying\n\n$$H(F)<+\\infty,\\qquad\\left|H(F)-\\frac{m}{2^p}\\right|\\le 2^{-p}.$$",
+      "id": "infinity-flag-and-finite-error",
+      "lean_fragment": "                ∀ p : ℕ,\n                  match algorithm (N, multiplicationTable, neighbors, factorTables, p) with\n                  | none => h = ⊤\n                  | some m =>\n                    let q : ℝ := (m : ℝ) / (2 : ℝ) ^ p\n                    let error : ℝ := 1 / (2 : ℝ) ^ p\n                    h < ⊤ ∧\n                      ((q - error : ℝ) : EReal) ≤ h ∧\n                      h ≤ ((q + error : ℝ) : EReal)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d76ce5be0c371d1e7721ae2e9f861ec4c9f4786b",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for one effective algorithm per positive dimension, uniform over every finite monoid and its local rules. It specifies exact reporting of infinite entropy and arbitrarily accurate dyadic approximations for finite entropy.",
+      "credit": "Niccolò Castronuovo, Alberto Dennunzio, Jarkko Kari and Luciano Margara pose the conjecture in Table One and the first research direction of Section Nine. Their group algorithm and trace-count characterization supply the background. The frozen formulation specifies the finite encoding and numerical output convention.",
+      "motivation": "Topological entropy is effectively computable for cellular automata over finite groups. The paper asks whether this tractability extends to arbitrary finite monoids with identity-preserving local rules.",
+      "statement": "For every integer dimension $D\\ge 1$, does there exist an algorithm which, given an arbitrary finite monoid by its multiplication table and a unital monoid cellular automaton by its finite neighborhood and local rule, computes the topological entropy of its global map on the full shift?\n\nMore precisely, write $H(F)\\in[0,+\\infty]$ for the entropy of the global map. For each fixed dimension the algorithm must work uniformly for all finite monoids, all their unital monoid cellular automata and all nonnegative integer precision parameters $p$. Its output is either the symbol $+\\infty$, which must agree exactly with infinite entropy, or a nonnegative integer $m$ satisfying\n\n$$H(F)<+\\infty,\\qquad\\left|H(F)-\\frac{m}{2^p}\\right|\\le 2^{-p}.$$\n\nThe computability conjecture includes the one-dimensional case in Table One. That table also asks for an exact formula in dimension one. The precise form of such a formula is left open in the source.",
+      "title": "Is topological entropy computable for cellular automata over finite monoids?"
+    },
+    "zh": {
+      "contribution": "目标对每个正维数要求一个统一处理所有有限幺半群及其局部规则的有效算法。算法须准确报告无穷熵，并以任意指定精度给出有限熵的二进有理数近似。",
+      "credit": "Niccolò Castronuovo、Alberto Dennunzio、Jarkko Kari 和 Luciano Margara 在表一及第九节第一项研究方向提出此猜想。论文中的有限群算法和轨迹计数刻画提供了背景。冻结表述明确了有限输入的编码及数值输出约定。",
+      "motivation": "有限群元胞自动机的拓扑熵可以有效计算。论文询问这一可计算性是否能推广到任意有限幺半群上具有保单位元局部规则的元胞自动机。",
+      "statement": "对于每个整数维数 $D\\ge 1$，是否存在一种算法，以任意有限幺半群的乘法表以及保单位元的幺半群元胞自动机的有限邻域和局部规则为输入，计算其在全移位空间上的全局映射的拓扑熵？\n\n具体而言，以 $H(F)\\in[0,+\\infty]$ 表示全局映射的拓扑熵。对每个固定维数，算法必须统一适用于所有有限幺半群、其所有保单位元的幺半群元胞自动机，以及所有非负整数精度参数 $p$。输出为符号 $+\\infty$（当且仅当熵为无穷大），或为满足下式的非负整数 $m$：\n\n$$H(F)<+\\infty,\\qquad\\left|H(F)-\\frac{m}{2^p}\\right|\\le 2^{-p}.$$\n\n此可计算性猜想包含表一中的一维情形。该表还将一维精确公式列为开放问题，原文未规定所寻求公式的具体形式。",
+      "title": "有限幺半群上的元胞自动机的拓扑熵是否可计算？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-080352-C84D-FiniteMonoidCellularAutomataEntropyComputability",
+  "review_scope": {
+    "boundary_cases": "Dimension one, singleton alphabets, empty neighborhoods and precision zero are admitted. The full shift is nonempty, and its entropy may be zero, finite positive or infinite.",
+    "correspondence": {
+      "conclusion": "For each positive dimension there is a computable procedure that is uniform over all admissible records and all precisions. It reports infinity exactly and approximates finite entropy within the dyadic error in the frozen statement.",
+      "correspondence": "Finite multiplication tables, signed offsets and single-coordinate factor tables encode the same global dynamics. The product uniformity identifies the Lean cover entropy with the centered-box trace growth of Proposition Three.",
+      "definitions": "Section Two defines cellular automata on the full lattice shift. Use the discrete alphabet product topology, unital monoid local rules in the sense of Remark Three, and full-space topological entropy as in Section Three.",
+      "hypotheses": "The alphabet is an arbitrary nonempty finite monoid and the neighborhood is finite and consists of distinct integer lattice offsets. Unit preservation and multiplication preservation are built into the local homomorphism.",
+      "reviewer": "site-review-n40uQA36_BNWM5RJqeQhDHtiKfh8bch3Kbt4Vo3D38E",
+      "scope": "The target states the positive computability conjecture. The finite-group results, the one-dimensional exact-formula question, and the separate higher-dimensional dichotomy each have their own source positions. The output convention extends the paper’s group-algorithm convention.",
+      "source_statement": "Table One marks the one-dimensional monoid computability question as conjectured. The first research direction of Section Nine asks for the monoid extension of the group entropy computation in every positive dimension."
+    },
+    "dependencies": "The source facts used are the local presentation in Section Two, the trace characterization in Proposition Three, the all-dimension group result and its algorithm, and unit preservation in Remark Three. The Lean target imports Mathlib.",
+    "domains": "Positive integer dimensions, positive finite alphabet sizes, arbitrary monoid tables, finite distinct offset lists, unital rule tables, all full-shift configurations and nonnegative integer precisions.",
+    "nonvacuity": "The constant unit automaton and identity automaton give valid records in every positive dimension. The exact infinity flag and finite approximation bounds impose correctness across the entire family.",
+    "preparer": "site-publication-d76ce5be0c371d1e7721ae2e9f861ec4c9f4786b",
+    "reviewer": "site-review-n40uQA36_BNWM5RJqeQhDHtiKfh8bch3Kbt4Vo3D38E",
+    "source_sha256": "b6dd1a2a70afe428d97051747c940ba5c162cd738ad6865d63b2e0f7c18789bb",
+    "target_digest": "87a8e775c4bc7272746b68ccf425f6088006ddaa4755e73a488c6afeddf94d96"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Niccolò Castronuovo",
+      "Alberto Dennunzio",
+      "Jarkko Kari",
+      "Luciano Margara"
+    ],
+    "locator": "Table One, monoid row, computability column, printed page thirty-one. Section Nine, first research direction, printed pages thirty-one and thirty-two.",
+    "path": "README.md",
+    "prior_credit": "Castronuovo, Dennunzio, Kari and Margara pose the monoid computability conjecture. Their Theorem Three, Corollary Four and Theorem Eight establish computability and an explicit algorithm for finite groups. Remark Three explains why the general semigroup reduction does not establish the monoid case. The target uses a standard finite table encoding of the unital rules and makes the output representation explicit. Table One separately leaves the search for a one-dimensional exact formula open.",
+    "revision": "d76ce5be0c371d1e7721ae2e9f861ec4c9f4786b",
+    "sha256": "b6dd1a2a70afe428d97051747c940ba5c162cd738ad6865d63b2e0f7c18789bb"
+  },
+  "source_digest": "b6dd1a2a70afe428d97051747c940ba5c162cd738ad6865d63b2e0f7c18789bb",
+  "sources": {
+    "README.md": {
+      "sha256": "b6dd1a2a70afe428d97051747c940ba5c162cd738ad6865d63b2e0f7c18789bb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ D : ℕ, 1 ≤ D →\n    ∃ algorithm :\n        ℕ × List (List ℕ) × List (List (ℕ × ℕ)) × List (List ℕ) × ℕ →\n          Option ℕ,\n      Computable algorithm ∧\n        ∀ N : ℕ, 1 ≤ N →\n          ∀ M : Monoid (Fin N),\n            letI : Monoid (Fin N) := M\n            letI : UniformSpace (Fin N) := ⊥\n            ∀ (k : ℕ) (v : Fin k → Fin D → ℤ),\n              Function.Injective v →\n              ∀ f : (Fin k → Fin N) →* Fin N,\n                let multiplicationTable :=\n                  List.ofFn fun a : Fin N => List.ofFn fun b : Fin N => (a * b).val\n                let neighbors :=\n                  List.ofFn fun j : Fin k =>\n                    List.ofFn fun i : Fin D => ((v j i).toNat, (-(v j i)).toNat)\n                let factorTables :=\n                  List.ofFn fun j : Fin k =>\n                    List.ofFn fun a : Fin N =>\n                      (f (fun i => if i = j then a else 1)).val\n                let F : ((Fin D → ℤ) → Fin N) → ((Fin D → ℤ) → Fin N) :=\n                  fun x z => f (fun j => x (z + v j))\n                let h : EReal := Dynamics.coverEntropy F Set.univ\n                ∀ p : ℕ,\n                  match algorithm (N, multiplicationTable, neighbors, factorTables, p) with\n                  | none => h = ⊤\n                  | some m =>\n                    let q : ℝ := (m : ℝ) / (2 : ℝ) ^ p\n                    let error : ℝ := 1 / (2 : ℝ) ^ p\n                    h < ⊤ ∧\n                      ((q - error : ℝ) : EReal) ≤ h ∧\n                      h ≤ ((q + error : ℝ) : EReal)\n",
+    "state": "preparing",
+    "target_digest": "87a8e775c4bc7272746b68ccf425f6088006ddaa4755e73a488c6afeddf94d96"
+  },
+  "target_id": "proposition"
+}
