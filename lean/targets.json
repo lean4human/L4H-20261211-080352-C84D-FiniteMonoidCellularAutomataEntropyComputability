@@ -24,6 +24,30 @@
           "value": "确定有限群元胞自动机的全移位空间拓扑熵可计算性在将群推广为任意有限幺半群时是否依然成立。题目对每个维数寻求一个统一适用于所有有限乘法表及保单位元规则的有效算法，要求准确报告无穷熵并以任意精度逼近有限熵。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one, singleton alphabets, empty neighborhoods and precision zero are admitted. The full shift is nonempty, and its entropy may be zero, finite positive or infinite.",
+        "correspondence": {
+          "conclusion": "For each positive dimension there is a computable procedure that is uniform over all admissible records and all precisions. It reports infinity exactly and approximates finite entropy within the dyadic error in the frozen statement.",
+          "correspondence": "Finite multiplication tables, signed offsets and single-coordinate factor tables encode the same global dynamics. The product uniformity identifies the Lean cover entropy with the centered-box trace growth of Proposition Three.",
+          "definitions": "Section Two defines cellular automata on the full lattice shift. Use the discrete alphabet product topology, unital monoid local rules in the sense of Remark Three, and full-space topological entropy as in Section Three.",
+          "hypotheses": "The alphabet is an arbitrary nonempty finite monoid and the neighborhood is finite and consists of distinct integer lattice offsets. Unit preservation and multiplication preservation are built into the local homomorphism.",
+          "reviewer": "site-review-n40uQA36_BNWM5RJqeQhDHtiKfh8bch3Kbt4Vo3D38E",
+          "scope": "The target states the positive computability conjecture. The finite-group results, the one-dimensional exact-formula question, and the separate higher-dimensional dichotomy each have their own source positions. The output convention extends the paper’s group-algorithm convention.",
+          "source_statement": "Table One marks the one-dimensional monoid computability question as conjectured. The first research direction of Section Nine asks for the monoid extension of the group entropy computation in every positive dimension."
+        },
+        "dependencies": "The source facts used are the local presentation in Section Two, the trace characterization in Proposition Three, the all-dimension group result and its algorithm, and unit preservation in Remark Three. The Lean target imports Mathlib.",
+        "domains": "Positive integer dimensions, positive finite alphabet sizes, arbitrary monoid tables, finite distinct offset lists, unital rule tables, all full-shift configurations and nonnegative integer precisions.",
+        "evidence": {
+          "audit_sha256": "5cd5a74883aa5aede11b6f92311566ca46d5f131280d7159c9cc741fc1db55c9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3c421d994c3af1aee008975111afa60f04c92015faa10cf510f1f333c7049dee"
+        },
+        "nonvacuity": "The constant unit automaton and identity automaton give valid records in every positive dimension. The exact infinity flag and finite approximation bounds impose correctness across the entire family.",
+        "preparer": "site-publication-d76ce5be0c371d1e7721ae2e9f861ec4c9f4786b",
+        "reviewer": "site-review-n40uQA36_BNWM5RJqeQhDHtiKfh8bch3Kbt4Vo3D38E",
+        "source_sha256": "b6dd1a2a70afe428d97051747c940ba5c162cd738ad6865d63b2e0f7c18789bb",
+        "target_digest": "87a8e775c4bc7272746b68ccf425f6088006ddaa4755e73a488c6afeddf94d96"
+      },
       "source": {
         "authors": [
           "Niccolò Castronuovo",
@@ -37,7 +61,7 @@
         "revision": "d76ce5be0c371d1e7721ae2e9f861ec4c9f4786b",
         "sha256": "b6dd1a2a70afe428d97051747c940ba5c162cd738ad6865d63b2e0f7c18789bb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "87a8e775c4bc7272746b68ccf425f6088006ddaa4755e73a488c6afeddf94d96"
     }
   }
