@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-080352-C84D-FiniteMonoidCellularAutomataEntropyComputability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer dimension $D\\ge 1$, does there exist an algorithm which, given an arbitrary finite monoid by its multiplication table and a unital monoid cellular automaton by its finite neighborhood and local rule, computes the topological entropy of its global map on the full shift?\n\nMore precisely, write $H(F)\\in[0,+\\infty]$ for the entropy of the global map. For each fixed dimension the algorithm must work uniformly for all finite monoids, all their unital monoid cellular automata and all nonnegative integer precision parameters $p$. Its output is either the symbol $+\\infty$, which must agree exactly with infinite entropy, or a nonnegative integer $m$ satisfying\n\n$$H(F)<+\\infty,\\qquad\\left|H(F)-\\frac{m}{2^p}\\right|\\le 2^{-p}.$$\n\nThe computability conjecture includes the one-dimensional case in Table One. That table also asks for an exact formula in dimension one. The precise form of such a formula is left open in the source.",
+          "title": "Is topological entropy computable for cellular automata over finite monoids?",
+          "value": "Determines whether the computability of full-shift topological entropy for finite group cellular automata survives the replacement of the group by an arbitrary finite monoid. It asks for one effective procedure per dimension, uniform across all finite multiplication tables and unital rules, with exact reporting of infinite entropy and arbitrarily accurate finite entropy values."
+        },
+        "zh": {
+          "statement": "对于每个整数维数 $D\\ge 1$，是否存在一种算法，以任意有限幺半群的乘法表以及保单位元的幺半群元胞自动机的有限邻域和局部规则为输入，计算其在全移位空间上的全局映射的拓扑熵？\n\n具体而言，以 $H(F)\\in[0,+\\infty]$ 表示全局映射的拓扑熵。对每个固定维数，算法必须统一适用于所有有限幺半群、其所有保单位元的幺半群元胞自动机，以及所有非负整数精度参数 $p$。输出为符号 $+\\infty$（当且仅当熵为无穷大），或为满足下式的非负整数 $m$：\n\n$$H(F)<+\\infty,\\qquad\\left|H(F)-\\frac{m}{2^p}\\right|\\le 2^{-p}.$$\n\n此可计算性猜想包含表一中的一维情形。该表还将一维精确公式列为开放问题，原文未规定所寻求公式的具体形式。",
+          "title": "有限幺半群上的元胞自动机的拓扑熵是否可计算？",
+          "value": "确定有限群元胞自动机的全移位空间拓扑熵可计算性在将群推广为任意有限幺半群时是否依然成立。题目对每个维数寻求一个统一适用于所有有限乘法表及保单位元规则的有效算法，要求准确报告无穷熵并以任意精度逼近有限熵。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Niccolò Castronuovo",
+          "Alberto Dennunzio",
+          "Jarkko Kari",
+          "Luciano Margara"
+        ],
+        "locator": "Table One, monoid row, computability column, printed page thirty-one. Section Nine, first research direction, printed pages thirty-one and thirty-two.",
+        "path": "README.md",
+        "prior_credit": "Castronuovo, Dennunzio, Kari and Margara pose the monoid computability conjecture. Their Theorem Three, Corollary Four and Theorem Eight establish computability and an explicit algorithm for finite groups. Remark Three explains why the general semigroup reduction does not establish the monoid case. The target uses a standard finite table encoding of the unital rules and makes the output representation explicit. Table One separately leaves the search for a one-dimensional exact formula open.",
+        "revision": "d76ce5be0c371d1e7721ae2e9f861ec4c9f4786b",
+        "sha256": "b6dd1a2a70afe428d97051747c940ba5c162cd738ad6865d63b2e0f7c18789bb"
+      },
+      "state": "preparing",
+      "target_digest": "87a8e775c4bc7272746b68ccf425f6088006ddaa4755e73a488c6afeddf94d96"
+    }
+  }
 }
